@@ -74,7 +74,12 @@ int main()
     hints.ai_flags=AI_PASSIVE;
     struct addrinfo *bind_address;
     //genrate network adress
-    getaddrinfo(NULL,"8080",&hints,&bind_address);
+    int address_result = getaddrinfo(NULL,"8080",&hints,&bind_address);
+    if (address_result != 0) {
+        fprintf(stderr, "getaddrinfo failed: %s\n", gai_strerror(address_result));
+        return 1;
+    }
+    freeaddrinfo(bind_address);
     printf("Creating socket...\n");
    // SOCKT socket_listen;
 }
